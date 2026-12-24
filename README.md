@@ -49,6 +49,18 @@ Le programme est créé dans `target/release/` :
 Pour l'essayer sans l'installer, vous pouvez aussi lancer `cargo run -- <commande>`.
 Par exemple : `cargo run -- add "Acheter du pain"`.
 
+### Binaire prêt à l'emploi (Windows)
+
+Le fichier `rustytask.exe` à la racine du dépôt est le programme déjà compilé pour Windows 64 bits (chaîne GNU).
+Il se lance directement, sans installer Rust :
+
+```powershell
+.\rustytask.exe add "Acheter du pain"
+.\rustytask.exe list all
+```
+
+Le même binaire est joint à la version v0.2.0 dans la page des releases GitHub.
+
 Dans les exemples ci-dessous, remplacez `rustytask` par `.\target\release\rustytask.exe` sous Windows (PowerShell) ou par `./target/release/rustytask` sous Linux et macOS.
 
 ## Tests
