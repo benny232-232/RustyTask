@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 use std::process;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+mod monitor;
+
 const DEFAULT_FILE: &str = "tasks.tsv";
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -867,6 +869,7 @@ fn print_help() {
     println!("  rustytask clear            supprime les tâches terminées");
     println!("  rustytask export <fichier> exporte vers un fichier .csv ou .json");
     println!("  rustytask import <fichier> remplace la liste par un fichier .csv ou .json");
+    println!("  rustytask monitor [--once] [--interval s] [--top n]  moniteur systeme");
     println!("  rustytask help             affiche cette aide");
     println!();
     println!("Fichier de stockage : {} (modifiable avec RUSTYTASK_FILE).", DEFAULT_FILE);
@@ -1025,6 +1028,7 @@ fn run(args: &[String], path: &Path) -> Result<(), String> {
             save(path, &tasks)?;
             println!("{} tâche(s) importée(s). La liste a été remplacée.", tasks.len());
         }
+        "monitor" | "top" => monitor::run(rest)?,
         "help" | "-h" | "--help" => print_help(),
         other => return Err(format!("commande inconnue : {}", other)),
     }

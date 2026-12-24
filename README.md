@@ -1,9 +1,9 @@
 # RustyTask
 
 RustyTask est un gestionnaire de tâches simple en ligne de commande, écrit en Rust.
-Il n'utilise aucune bibliothèque externe. Les tâches sont stockées dans un fichier texte `tasks.tsv` dans le dossier courant.
+Les tâches sont stockées dans un fichier texte `tasks.tsv` dans le dossier courant. Le projet utilise une seule bibliothèque externe : `sysinfo`, pour lire les informations de l'ordinateur.
 
-Fonctions : édition des tâches, dates d'échéance avec repérage des retards, priorités, tri, recherche par mot, import et export en CSV ou en JSON, et écriture sûre du fichier.
+Fonctions : édition des tâches, dates d'échéance avec repérage des retards, priorités, tri, recherche par mot, import et export en CSV ou en JSON, écriture sûre du fichier, et moniteur système (processeur, mémoire, températures, processus).
 
 ## Prérequis et installation de Rust
 
@@ -25,6 +25,8 @@ Cette chaîne inclut son propre éditeur de liens (le programme qui assemble le 
    ```
 
    Sur Linux ou macOS, la chaîne par défaut convient. L'installation normale de rustup suffit.
+
+   Sur Windows avec la chaîne GNU, la compilation a aussi besoin de l'assembleur `as.exe` et de `dlltool.exe` (outils binutils de MinGW). Sans MSYS2, copiez ces deux programmes et leurs DLL (`libintl-8.dll`, `libiconv-2.dll`, `libzstd.dll`, `libz-1.dll`) dans `%USERPROFILE%\.cargo\bin`, ou installez MSYS2 et ajoutez son dossier `ucrt64\bin` au `PATH`.
 
 3. Rouvrez votre terminal, puis vérifiez l'installation :
 
@@ -59,7 +61,7 @@ Il se lance directement, sans installer Rust :
 .\rustytask.exe list all
 ```
 
-Le même binaire est joint à la version v0.2.0 dans la page des releases GitHub.
+Le même binaire est joint à la version v0.3.0 dans la page des releases GitHub.
 
 Dans les exemples ci-dessous, remplacez `rustytask` par `.\target\release\rustytask.exe` sous Windows (PowerShell) ou par `./target/release/rustytask` sous Linux et macOS.
 
@@ -236,6 +238,36 @@ rustytask import taches.csv
 ```
 
 Un fichier invalide est refusé avec un message d'erreur, et la liste actuelle n'est pas modifiée.
+
+### `monitor` — moniteur système
+
+Affiche en direct l'état de l'ordinateur, comme le gestionnaire des tâches de Windows :
+
+- le nom du processeur, son utilisation en % et sa fréquence ;
+- l'utilisation de chaque cœur logique, avec une barre ;
+- la mémoire utilisée sur la mémoire totale ;
+- les températures des capteurs accessibles ;
+- les processus les plus actifs (numéro, % du processeur, mémoire, nom).
+
+Pour le processeur, un processus qui utilise un cœur entier sur 16 processeurs logiques est affiché à environ 6 % : c'est la part de la capacité totale, comme dans le gestionnaire des tâches.
+
+```bash
+rustytask monitor
+# affichage en direct, nouvelle image toutes les secondes ; Ctrl+C pour quitter
+```
+
+Options :
+
+- `--once` : affiche une seule image, puis quitte.
+- `--interval <secondes>` : délai entre deux images, entre 0,2 et 60 (par défaut 1).
+- `--top <n>` : nombre de processus affichés, entre 1 et 200 (par défaut 10).
+
+```bash
+rustytask monitor --once --top 5
+rustytask monitor --interval 2 --top 15
+```
+
+**Températures :** RustyTask lit le capteur ACPI de Windows (`MSAcpi_ThermalZoneTemperature`). Sur beaucoup de PC, ce capteur n'existe pas ou demande les droits administrateur ; la commande affiche alors `Aucun capteur accessible.` Ce n'est pas une erreur du programme.
 
 ### `help` — afficher l'aide
 
