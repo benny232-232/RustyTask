@@ -1034,7 +1034,7 @@ fn run(args: &[String], path: &Path) -> Result<(), String> {
                     "monitor" | "top" => monitor::run(rest)?,
             "gui" => {
                 #[cfg(windows)]
-                gui::run()?;
+                unsafe { gui::run()?; }
                 #[cfg(not(windows))]
                 return Err("interface graphique disponible uniquement sur Windows".to_string());
             },
@@ -1054,7 +1054,7 @@ fn main() {
         use windows::Win32::System::Console::AttachConsole;
         let has_console = unsafe { AttachConsole(0x0fff_ffff).is_ok() };
         if !has_console {
-            if let Err(err) = gui::run() {
+            if let Err(err) = unsafe { gui::run() } {
                 unsafe {
                     use windows::Win32::UI::WindowsAndMessaging::MessageBoxW;
                     use windows::core::HSTRING;
