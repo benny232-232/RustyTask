@@ -6,6 +6,8 @@ use std::process;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 mod monitor;
+#[cfg(windows)]
+mod gui;
 
 const DEFAULT_FILE: &str = "tasks.tsv";
 
@@ -870,6 +872,7 @@ fn print_help() {
     println!("  rustytask export <fichier> exporte vers un fichier .csv ou .json");
     println!("  rustytask import <fichier> remplace la liste par un fichier .csv ou .json");
     println!("  rustytask monitor [--once] [--interval s] [--top n]  moniteur systeme");
+    println!("  rustytask gui                                      fenetre du moniteur systeme");
     println!("  rustytask help             affiche cette aide");
     println!();
     println!("Fichier de stockage : {} (modifiable avec RUSTYTASK_FILE).", DEFAULT_FILE);
@@ -1028,7 +1031,13 @@ fn run(args: &[String], path: &Path) -> Result<(), String> {
             save(path, &tasks)?;
             println!("{} tâche(s) importée(s). La liste a été remplacée.", tasks.len());
         }
-        "monitor" | "top" => monitor::run(rest)?,
+                    "monitor" | "top" => monitor::run(rest)?,
+            "gui" => {
+                #[cfg(windows)]
+                gui::run()?;
+                #[cfg(not(windows))]
+                return Err("interface graphique disponible uniquement sur Windows".to_string());
+            },
         "help" | "-h" | "--help" => print_help(),
         other => return Err(format!("commande inconnue : {}", other)),
     }
@@ -1037,6 +1046,31 @@ fn run(args: &[String], path: &Path) -> Result<(), String> {
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
+
+    // Double-clic sur rustytask.exe (pas de console parente) : on ouvre la
+    // fenetre du moniteur systeme au lieu d'afficher l'aide.
+    #[cfg(windows)]
+    if args.is_empty() {
+        use windows::Win32::System::Console::AttachConsole;
+        let has_console = unsafe { AttachConsole(0x0fff_ffff).is_ok() };
+        if !has_console {
+            if let Err(err) = gui::run() {
+                unsafe {
+                    use windows::Win32::UI::WindowsAndMessaging::MessageBoxW;
+                    use windows::core::HSTRING;
+                    let _ = MessageBoxW(
+                        None,
+                        &HSTRING::from(err),
+                        &HSTRING::from("RustyTask"),
+                        windows::Win32::UI::WindowsAndMessaging::MB_OK
+                            | windows::Win32::UI::WindowsAndMessaging::MB_ICONERROR,
+                    );
+                }
+            }
+            return;
+        }
+    }
+
     let path = store_path();
     if let Err(err) = run(&args, &path) {
         eprintln!("Erreur : {}", err);

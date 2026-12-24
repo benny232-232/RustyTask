@@ -271,6 +271,16 @@ rustytask monitor --interval 2 --top 15
 
 **Températures :** RustyTask lit le capteur ACPI de Windows (`MSAcpi_ThermalZoneTemperature`). Sur beaucoup de PC, ce capteur n'existe pas ou demande les droits administrateur ; la commande affiche alors `Aucun capteur accessible.` Ce n'est pas une erreur du programme.
 
+### `gui` — fenêtre du moniteur système
+
+Ouvre une fenêtre Windows avec le moniteur système (processeur, mémoire, processus). La fenêtre se rafraîchit toute seule.
+
+```bash
+rustytask gui
+```
+
+C'est aussi ce qui s'ouvre quand vous double-cliquez sur `rustytask.exe`.
+
 ### `help` — afficher l'aide
 
 Affiche la liste des commandes. C'est aussi ce qui s'affiche quand vous lancez `rustytask` sans argument.

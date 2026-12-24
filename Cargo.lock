@@ -119,6 +119,7 @@ name = "rustytask"
 version = "0.3.0"
 dependencies = [
  "sysinfo",
+ "windows",
 ]
 
 [[package]]

@@ -54,7 +54,7 @@ fn format_uptime(secs: u64) -> String {
     format!("{} j {:02}:{:02}:{:02}", days, hours, minutes, seconds)
 }
 
-fn collect(
+pub fn collect(
     system: &System,
     components: Option<&Components>,
     temps_error: Option<String>,
@@ -122,7 +122,7 @@ fn collect(
     }
 }
 
-fn render(s: &Snapshot, top: usize) -> String {
+pub fn render(s: &Snapshot, top: usize) -> String {
     let mut out = String::new();
     let width = 32;
 
@@ -214,7 +214,7 @@ fn render(s: &Snapshot, top: usize) -> String {
     out
 }
 
-fn refresh_processes(system: &mut System) {
+pub fn refresh_processes(system: &mut System) {
     system.refresh_processes_specifics(
         ProcessesToUpdate::All,
         true,
