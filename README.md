@@ -63,6 +63,8 @@ Il se lance directement, sans installer Rust :
 
 Le même binaire est joint à la version v0.3.0 dans la page des releases GitHub.
 
+**Ouvrir le moniteur avec un double-clic :** `rustytask.exe` est un programme en ligne de commande. Double-cliqué sans argument, il affiche l'aide puis la fenêtre se ferme aussitôt. Pour ouvrir le moniteur système dans une fenêtre, double-cliquez plutôt sur `Moniteur.cmd`, placé à côté de `rustytask.exe` dans le dépôt. Il lance `rustytask.exe monitor` et garde la fenêtre ouverte. Pour voir une seule image sans mode direct : `Moniteur.cmd --once`.
+
 Dans les exemples ci-dessous, remplacez `rustytask` par `.\target\release\rustytask.exe` sous Windows (PowerShell) ou par `./target/release/rustytask` sous Linux et macOS.
 
 ## Tests
