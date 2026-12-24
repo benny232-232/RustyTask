@@ -1,0 +1,8 @@
+[package]
+name = "rustytask"
+version = "0.1.0"
+edition = "2024"
+description = "A Rust process and system monitor inspired by Windows Task Manager"
+
+[dependencies]
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
